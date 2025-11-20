@@ -17,9 +17,10 @@ typedef struct {
 void tambahKendaraan1() {
     /* DECLARATION */
     Kendaraan kendaraanRec;
-    FILE *f = fopen("KendaraanFile.dat", "ab"); // append benar
+    FILE *KendaraanFile;
 
     /* ALGORITHM */
+    KendaraanFile = fopen("KendaraanFile.dat", "ab"); // append benar
     printf("\n\n*** TAMBAH DATA KENDARAAN ***\n\n");
     printf("ID Kendaraan (999 untuk stop) : ");
     scanf("%d", &kendaraanRec.id);
@@ -32,12 +33,12 @@ void tambahKendaraan1() {
         printf("Jenis Kendaraan : "); scanf("%s", kendaraanRec.jenis);
         printf("Tahun Produksi  : "); scanf("%d", &kendaraanRec.tahun);
 
-        fwrite(&kendaraanRec, sizeof(kendaraanRec), 1, f);
+        fwrite(&kendaraanRec, sizeof(kendaraanRec), 1, KendaraanFile);
 
         printf("\nID Kendaraan : ");
         scanf("%d", &kendaraanRec.id);
     }
-    fclose(f);
+    fclose(KendaraanFile);
 }
 
 void tambahKendaraan() {
